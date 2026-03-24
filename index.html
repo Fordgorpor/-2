@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="dark" lang="th">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Zero Shop Timer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-on-surface": "#4d556b",
+                        "inverse-surface": "#faf8ff",
+                        "secondary-dim": "#699cff",
+                        "on-tertiary-fixed-variant": "#005564",
+                        "on-secondary-container": "#f7f7ff",
+                        "surface": "#060e20",
+                        "surface-variant": "#192540",
+                        "on-tertiary-container": "#004b58",
+                        "error-container": "#a70138",
+                        "on-secondary-fixed-variant": "#004da8",
+                        "outline-variant": "#40485d",
+                        "outline": "#6d758c",
+                        "error": "#ff6e84",
+                        "primary-container": "#c284ff",
+                        "on-primary-fixed-variant": "#430076",
+                        "secondary": "#699cff",
+                        "on-error-container": "#ffb2b9",
+                        "error-dim": "#d73357",
+                        "on-surface-variant": "#a3aac4",
+                        "background": "#060e20",
+                        "surface-bright": "#1f2b49",
+                        "on-primary-fixed": "#000000",
+                        "secondary-container": "#005ac2",
+                        "tertiary-fixed-dim": "#40ceed",
+                        "primary-dim": "#9c48ea",
+                        "tertiary-container": "#53ddfc",
+                        "tertiary-fixed": "#53ddfc",
+                        "primary": "#cc97ff",
+                        "on-tertiary": "#005464",
+                        "primary-fixed": "#c284ff",
+                        "primary-fixed-dim": "#b971ff",
+                        "tertiary-dim": "#40ceed",
+                        "inverse-primary": "#842cd3",
+                        "surface-container": "#0f1930",
+                        "tertiary": "#8ce7ff",
+                        "on-primary-container": "#360061",
+                        "on-background": "#dee5ff",
+                        "surface-tint": "#cc97ff",
+                        "on-primary": "#47007c",
+                        "surface-container-highest": "#192540",
+                        "surface-container-lowest": "#000000",
+                        "on-secondary": "#001e4a",
+                        "secondary-fixed": "#bfd1ff",
+                        "surface-container-low": "#091328",
+                        "on-tertiary-fixed": "#003640",
+                        "on-error": "#490013",
+                        "on-surface": "#dee5ff",
+                        "on-secondary-fixed": "#003271",
+                        "surface-dim": "#060e20",
+                        "secondary-fixed-dim": "#a9c4ff",
+                        "surface-container-high": "#141f38"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-glow {
+            text-shadow: 0 0 15px rgba(204, 151, 255, 0.4);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+    <!-- TopAppBar -->
+    <header class="flex justify-between items-center px-6 h-16 w-full fixed top-0 z-50 bg-[#060e20] shadow-[0_0_20px_rgba(156,72,234,0.08)]">
+        <div class="flex items-center gap-4">
+            <button class="text-[#cc97ff] active:scale-95 transition-transform">
+                <span class="material-symbols-outlined" data-icon="menu">menu</span>
+            </button>
+        </div>
+        <div class="flex items-center">
+            <h1 class="text-[#cc97ff] font-bold text-xl font-headline uppercase tracking-widest text-sm">ZERO SHOP</h1>
+        </div>
+        <div class="flex items-center">
+            <button class="text-[#cc97ff] active:scale-95 transition-transform">
+                <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="min-h-screen pt-16 pb-28 flex flex-col items-center justify-center px-6">
+        <!-- Timer Canvas -->
+        <div class="relative flex flex-col items-center w-full max-w-md">
+            <!-- Atmospheric Light Leak -->
+            <div class="absolute -top-24 -left-24 w-64 h-64 bg-primary-dim/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-tertiary/10 rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <!-- Central Timer Display -->
+            <div class="relative w-80 h-80 md:w-96 md:h-96 flex items-center justify-center">
+                <!-- Circular Progress Track -->
+                <svg class="absolute inset-0 w-full h-full -rotate-90">
+                    <circle class="stroke-outline-variant/10" cx="50%" cy="50%" fill="transparent" r="46%" stroke-width="8"></circle>
+                    <!-- Progress Ring (Neon Purple) -->
+                    <circle class="stroke-primary" cx="50%" cy="50%" fill="transparent" r="46%" stroke-dasharray="1000" stroke-dashoffset="250" stroke-linecap="round" stroke-width="8" id="progress-ring"></circle>
+                </svg>
+                
+                <!-- Timer Numerals -->
+                <div class="text-center z-10">
+                    <span class="block font-headline font-bold text-6xl md:text-7xl tracking-tighter text-on-surface neon-glow" id="timer-display">
+                        00:00:00
+                    </span>
+                    <span class="block font-label text-xs uppercase tracking-[0.3em] text-on-surface-variant mt-2" id="timer-status">
+                        System Ready
+                    </span>
+                </div>
+                <!-- Subtle Inner Glow -->
+                <div class="absolute inset-4 rounded-full border border-primary/5 bg-gradient-to-br from-primary/5 to-transparent backdrop-blur-sm"></div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="mt-12 w-full grid grid-cols-3 gap-4 relative z-10">
+                <!-- Reset Button -->
+                <button id="reset-btn" class="flex flex-col items-center justify-center gap-2 py-4 bg-surface-container-low rounded-xl active:scale-95 transition-all group">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-highest border border-outline-variant/20 group-hover:border-primary/40 transition-colors">
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="refresh">refresh</span>
+                    </div>
+                    <span class="font-headline text-[10px] uppercase tracking-widest text-on-surface-variant">รีเซ็ต</span>
+                </button>
+                
+                <!-- Play Button (Primary CTA) -->
+                <button id="start-btn" class="flex flex-col items-center justify-center gap-2 py-4 bg-gradient-to-br from-primary to-primary-dim rounded-2xl shadow-[0_8px_32px_rgba(156,72,234,0.2)] active:scale-90 transition-all">
+                    <div class="w-16 h-16 flex items-center justify-center rounded-full bg-on-primary/10 backdrop-blur-md">
+                        <span id="start-btn-icon" class="material-symbols-outlined text-on-primary text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                    <span id="start-btn-text" class="font-headline font-bold text-xs uppercase tracking-widest text-on-primary">เริ่ม</span>
+                </button>
+                
+                <!-- Set Time Button -->
+                <button id="set-time-btn" class="flex flex-col items-center justify-center gap-2 py-4 bg-surface-container-low rounded-xl active:scale-95 transition-all group">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-highest border border-outline-variant/20 group-hover:border-secondary/40 transition-colors">
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="schedule">schedule</span>
+                    </div>
+                    <span class="font-headline text-[10px] uppercase tracking-widest text-on-surface-variant">ตั้งเวลา</span>
+                </button>
+            </div>
+
+            <!-- Status Card -->
+            <div class="mt-8 w-full p-4 bg-surface-container-low rounded-xl flex items-center justify-between border-l-2 border-tertiary">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary" data-icon="bolt">bolt</span>
+                    <div>
+                        <p class="text-[10px] font-headline uppercase tracking-wider text-on-surface-variant">Session Power</p>
+                        <p class="text-sm font-bold text-on-surface">OPTIMIZED</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-[10px] font-headline uppercase tracking-wider text-on-surface-variant">Stability</p>
+                    <p class="text-sm font-bold text-tertiary">99.8%</p>
+                </div>
+            </div>
+        </div>
+        <!-- Set Time Modal Overlay -->
+        <div id="set-time-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-background/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 hidden">
+            <!-- Modal Content -->
+            <div id="modal-content" class="bg-surface-container border border-outline-variant/30 rounded-2xl w-11/12 max-w-sm shadow-[0_0_40px_rgba(156,72,234,0.15)] transform scale-95 transition-all duration-300 pointer-events-auto">
+                
+                <div class="px-6 py-5 border-b border-outline-variant/20 flex items-center justify-between">
+                    <h2 id="modal-title" class="text-xl font-headline font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-dim uppercase tracking-widest neon-glow">
+                        <span id="modal-title-text">กระโดด</span>
+                        <span id="modal-subtitle" class="block text-[10px] text-on-surface-variant font-normal tracking-normal neon-glow-none mt-1">Jump Timer Setup</span>
+                    </h2>
+                    <span id="modal-icon" class="material-symbols-outlined text-outline transition-colors">timer</span>
+                </div>
+                
+                <div class="p-6">
+                    <p class="text-[11px] font-headline uppercase tracking-widest text-on-surface-variant mb-3">ระบุเวลาที่ต้องการ (วินาที)</p>
+                    
+                    <div class="flex items-center gap-3 mb-6 bg-surface-container-highest border border-outline-variant/50 rounded-xl px-4 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/50 transition-all">
+                        <span class="material-symbols-outlined text-on-surface-variant">schedule</span>
+                        <input type="number" id="seconds-input" class="w-full bg-transparent border-none text-on-surface font-headline text-2xl font-bold p-0 focus:ring-0" placeholder="60" value="60" min="1">
+                        <span class="text-sm font-headline text-outline mt-1 font-medium tracking-wider">SEC</span>
+                    </div>
+                    
+                    <!-- Quick Selection Buttons -->
+                    <div class="grid grid-cols-3 gap-2 mb-8">
+                        <button class="quick-time-btn py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-xs text-on-surface font-headline uppercase tracking-widest hover:border-primary/50 hover:text-primary transition-colors active:scale-95" data-time="30">30 วิ</button>
+                        <button class="quick-time-btn py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-xs text-on-surface font-headline uppercase tracking-widest border-primary/50 text-primary transition-colors active:scale-95" data-time="60">60 วิ</button>
+                        <button class="quick-time-btn py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-xs text-on-surface font-headline uppercase tracking-widest hover:border-primary/50 hover:text-primary transition-colors active:scale-95" data-time="120">120 วิ</button>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button id="modal-cancel-btn" class="flex-1 py-3.5 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface-variant font-headline uppercase tracking-widest text-[10px] font-bold hover:bg-surface-container hover:text-on-surface transition-all active:scale-95">
+                            ยกเลิก
+                        </button>
+                        <button id="modal-confirm-btn" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-primary to-primary-dim text-on-primary font-headline uppercase tracking-widest text-[10px] font-bold shadow-[0_4px_15px_rgba(156,72,234,0.3)] hover:shadow-[0_4px_25px_rgba(156,72,234,0.5)] transition-all active:scale-95">
+                            ตกลง
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#1f2b49]/70 backdrop-blur-xl rounded-t-2xl shadow-[0_-8px_32px_rgba(156,72,234,0.08)]">
+        <!-- Active Item: Timer -->
+        <a class="flex flex-col items-center justify-center text-[#cc97ff] bg-[#192540] rounded-xl px-4 py-1 active:scale-90 transition-all duration-200 ease-out" href="#">
+            <span class="material-symbols-outlined" data-icon="timer" style="font-variation-settings: 'FILL' 1;">timer</span>
+            <span class="font-['Space_Grotesk'] text-[10px] font-medium uppercase tracking-wider">Timer</span>
+        </a>
+        <!-- Inactive Item: Stopwatch -->
+        <a class="flex flex-col items-center justify-center text-[#a3aac4] opacity-70 hover:text-[#8ce7ff] active:scale-90 transition-all duration-200 ease-out" href="#">
+            <span class="material-symbols-outlined" data-icon="stopwatch">timer</span>
+            <span class="font-['Space_Grotesk'] text-[10px] font-medium uppercase tracking-wider">Stopwatch</span>
+        </a>
+        <!-- Inactive Item: Settings -->
+        <a class="flex flex-col items-center justify-center text-[#a3aac4] opacity-70 hover:text-[#8ce7ff] active:scale-90 transition-all duration-200 ease-out" href="#">
+            <span class="material-symbols-outlined" data-icon="settings">settings</span>
+            <span class="font-['Space_Grotesk'] text-[10px] font-medium uppercase tracking-wider">Settings</span>
+        </a>
+    </nav>
+
+    <!-- Side Decoration (Cyberpunk elements) -->
+    <div class="hidden lg:block fixed left-8 top-1/2 -translate-y-1/2 space-y-8 opacity-20">
+        <div class="h-32 w-px bg-gradient-to-b from-transparent via-primary to-transparent"></div>
+        <div class="rotate-90 origin-left font-headline text-[8px] tracking-[1em] uppercase text-primary">Zero_Protocol</div>
+        <div class="h-32 w-px bg-gradient-to-b from-transparent via-primary to-transparent"></div>
+    </div>
+    <div class="hidden lg:block fixed right-8 top-1/2 -translate-y-1/2 space-y-8 opacity-20">
+        <div class="h-32 w-px bg-gradient-to-b from-transparent via-tertiary to-transparent"></div>
+        <div class="-rotate-90 origin-right font-headline text-[8px] tracking-[1em] uppercase text-tertiary">System_Archive</div>
+        <div class="h-32 w-px bg-gradient-to-b from-transparent via-tertiary to-transparent"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
